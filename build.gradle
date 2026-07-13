@@ -33,6 +33,13 @@ dependencies {
     testImplementation 'org.seleniumhq.selenium:selenium-java:4.16.1'
 }
 
-test {
+tasks.withType(Test) {
     useJUnitPlatform()
+
+    testLogging {
+        lifecycle {
+            events "started", "skipped", "failed", "standard_error", "standard_out"
+            exceptionFormat "short"
+        }
+    }
 }
